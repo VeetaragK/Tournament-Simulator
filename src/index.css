@@ -1,0 +1,883 @@
+:root {
+  /* ── Dark Theme ── */
+
+  --bg: #0b0f19;
+  --surface: #111827;
+  --surface-2: #f1f0fa;
+
+  --border: #293348;
+  --border-strong: #3b4863;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #aab4c8;
+  --text-muted: #718096;
+
+  /* Group colors */
+  --group-a: #818cf8;
+  --group-b: #38bdf8;
+  --group-c: #fbbf24;
+  --group-d: #34d399;
+
+  /* Qualification */
+  --rank-top-bg: rgba(34, 197, 94, 0.10);
+  --rank-top-color: #4ade80;
+  --rank-top-border-c: rgba(34, 197, 94, 0.25);
+
+  /* Eliminated */
+  --rank-out-bg: rgba(239, 68, 68, 0.10);
+  --rank-out-color: #f87171;
+  --rank-out-border-c: rgba(239, 68, 68, 0.25);
+
+  /* Winner */
+  --accent: #818cf8;
+  --accent-bg: rgba(129, 140, 248, 0.12);
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 50% -20%,
+      rgba(99, 102, 241, 0.12),
+      transparent 45%
+    ),
+    #0b0f19;
+
+  color: var(--text-primary);
+
+  padding: 36px 20px;
+}
+
+
+/* =========================================================
+   GENERAL
+   ========================================================= */
+
+h1 {
+  font-size: 26px;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: px;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   GROUP GRID
+   ========================================================= */
+
+.groups-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   GROUP CARD
+   ========================================================= */
+
+.group-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.group-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+
+.group-card.group-a::before {
+  background: var(--group-a);
+}
+
+.group-card.group-b::before {
+  background: var(--group-b);
+}
+
+.group-card.group-c::before {
+  background: var(--group-c);
+}
+
+.group-card.group-d::before {
+  background: var(--group-d);
+}
+
+.group-card:hover {
+  border-color: var(--border-strong);
+  box-shadow:
+    0 4px 16px rgba(99, 102, 241, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.05);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   GROUP LABEL
+   ========================================================= */
+
+.group-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.group-a .group-label {
+  color: var(--group-a);
+}
+
+.group-b .group-label {
+  color: var(--group-b);
+}
+
+.group-c .group-label {
+  color: #d97706;
+}
+
+.group-d .group-label {
+  color: var(--group-d);
+}
+
+.page-header h1 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* =========================================================
+   TEAM ITEM
+   ========================================================= */
+
+.team-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 9px 11px;
+
+  border-radius: 9px;
+  background: #f1f0fa;
+  border: 1px solid #e4e2f0;
+  color: #1a1730;
+  border-left: 5px solid var(--border-strong);
+
+  cursor: grab;
+
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  user-select: none;
+}
+
+.team-item:hover {
+  background: #eeedfb;
+  border-color: #cdc9e8;
+}
+
+.team-item:active {
+  cursor: grabbing;
+}
+
+
+/* =========================================================
+   RANK COLORS
+   ========================================================= */
+
+.rank-1,
+.rank-2,
+.rank-3,
+.rank-4,
+.rank-5,
+.rank-6,
+.rank-7,
+.rank-8 {
+  border-left-color: #22c55e;
+}
+
+.rank-9,
+.rank-10,
+.rank-11,
+.rank-12 {
+  border-left-color: #ef4444;
+}
+
+
+/* =========================================================
+   TEAM CONTENT
+   ========================================================= */
+
+.team-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.position {
+  width: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.rank-1 .position,
+.rank-2 .position,
+.rank-3 .position,
+.rank-4 .position,
+.rank-5 .position,
+.rank-6 .position,
+.rank-7 .position,
+.rank-8 .position {
+  color: #16a34a;
+}
+
+.rank-9 .position,
+.rank-10 .position,
+.rank-11 .position,
+.rank-12 .position {
+  color: #dc2626;
+}
+
+.team-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1a1730;
+}
+
+
+/* =========================================================
+   RANK BADGE
+   ========================================================= */
+
+.rank-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.rank-1 .rank-badge,
+.rank-2 .rank-badge,
+.rank-3 .rank-badge,
+.rank-4 .rank-badge,
+.rank-5 .rank-badge,
+.rank-6 .rank-badge,
+.rank-7 .rank-badge,
+.rank-8 .rank-badge {
+  background: var(--rank-top-bg);
+  color: var(--rank-top-color);
+  border: 1px solid var(--rank-top-border-c);
+}
+
+.rank-9 .rank-badge,
+.rank-10 .rank-badge,
+.rank-11 .rank-badge,
+.rank-12 .rank-badge {
+  background: var(--rank-out-bg);
+  color: var(--rank-out-color);
+  border: 1px solid var(--rank-out-border-c);
+}
+
+
+/* =========================================================
+   DRAG HANDLE
+   ========================================================= */
+
+.drag-handle {
+  color: var(--border-strong);
+  font-size: 14px;
+  line-height: 1;
+
+  transition: color 0.15s;
+}
+
+.team-item:hover .drag-handle {
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
+   GROUP FOOTER
+   ========================================================= */
+
+.group-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--border);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-footer span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.group-footer strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.third-place-card {
+  width: 100%;
+  max-width: 1060px;
+  margin: 24px auto 0;
+  box-sizing: border-box;
+}
+/* =========================================================
+   LEGEND
+   ========================================================= */
+
+.legend {
+  margin: 24px auto 0;
+  max-width: 1060px;
+
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+
+/* =========================================================
+   GENERATE BUTTON
+   ========================================================= */
+
+.generate-btn {
+  margin: 40px auto;
+  display: block;
+
+  padding: 14px 28px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #4f46e5;
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.generate-btn:hover {
+  background: #6366f1;
+  transform: scale(1.03);
+}
+
+
+/* =========================================================
+   =========================================================
+   KNOCKOUT BRACKET
+   =========================================================
+   ========================================================= */
+
+
+/* Main bracket */
+
+.knockout-page {
+  width: max-content;
+  min-width: 100%;
+
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 28px;
+
+  padding: 50px 70px;
+
+  box-sizing: border-box;
+
+  overflow-x: auto;
+
+  background: var(--bg);
+}
+
+
+/* =========================================================
+   BRACKET COLUMNS
+   ========================================================= */
+
+.bracket-column {
+  width: 220px;
+  min-width: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  position: relative;
+}
+
+.bracket-column h2 {
+  text-align: center;
+
+  margin: 0 0 18px;
+
+  padding-bottom: 8px;
+
+  color: var(--text-primary);
+
+  border-bottom: 1px solid var(--border);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* Container holding matches */
+
+.matches-container {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   MATCH CARD
+   ========================================================= */
+
+.match-card {
+  width: 220px;
+  box-sizing: border-box;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  padding: 10px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.match-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.match-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+
+  margin: 0 0 8px;
+  letter-spacing: 0.4px;
+}
+
+.team-slot {
+  display: flex;
+  align-items: center;
+
+  min-height: 42px;
+  box-sizing: border-box;
+
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  padding: 8px 10px;
+  margin-bottom: 6px;
+
+  color: var(--text-primary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.team-slot:last-child {
+  margin-bottom: 0;
+}
+
+.team-slot:hover {
+  background: #eeedfb;
+  border-color: var(--border-strong);
+}
+
+/* Flag + country name */
+.team-slot > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Winner */
+.team-slot.winner {
+  border: 2px solid var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+/* Eliminated team */
+.team-slot.eliminated {
+  filter: grayscale(100%);
+  opacity: 0.45;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+
+/* =========================================================
+   WINNER
+   ========================================================= */
+
+.team-slot.winner {
+  border: 2px solid var(--accent);
+
+  background: var(--accent-bg);
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   ELIMINATED TEAM
+   ========================================================= */
+
+.team-slot.eliminated {
+  filter: grayscale(100%);
+
+  opacity: 0.42;
+
+  text-decoration: line-through;
+
+  text-decoration-thickness: 1px;
+}
+
+
+/* =========================================================
+   TEAM INSIDE MATCH
+   ========================================================= */
+
+.team-slot > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   COUNTRY FLAG
+   ========================================================= */
+
+.team-slot svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   R32
+   =========================================================
+   8 matches
+   Each R16 match sits between TWO R32 matches.
+   ========================================================= */
+
+.round-r32 .matches-container {
+  gap: 18px;
+}
+
+
+/* =========================================================
+   R16
+   =========================================================
+   4 matches
+   Each one sits between a pair of R32 matches.
+   ========================================================= */
+
+.round-r16 .matches-container {
+  gap: 86px;
+}
+
+
+/* =========================================================
+   QF
+   =========================================================
+   2 matches
+   ========================================================= */
+
+.round-qf .matches-container {
+  gap: 222px;
+}
+
+
+/* =========================================================
+   SF
+   =========================================================
+   1 match
+   ========================================================= */
+
+.round-sf .matches-container {
+  gap: 0;
+}
+
+
+/* =========================================================
+   CENTER SECTION
+   ========================================================= */
+
+.center-section {
+  width: 220px;
+  min-width: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 70px;
+}
+
+
+/* Final */
+
+.round-final {
+  width: 220px;
+}
+
+
+/* Bronze */
+
+.round-bronze {
+  width: 220px;
+}
+
+
+/* =========================================================
+   IMPORTANT VERTICAL ALIGNMENT
+   ========================================================= */
+
+/*
+   The bracket is arranged like:
+
+   R32       R16       QF       SF       FINAL
+   ────┐
+   ────┘ ────┐
+            ────┐
+   ────┐     │
+   ────┘ ────┘
+                  FINAL
+   ────┐     │
+   ────┘ ────┐
+            ────┘
+   ────┐
+   ────┘
+*/
+
+
+/* =========================================================
+   TOURNAMENT RESULT
+   ========================================================= */
+
+.tournament-result {
+  width: 220px;
+  margin: 20px auto;
+  padding: 12px 16px;
+  box-sizing: border-box;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  text-align: center;
+
+  animation: winnerAppear 0.4s ease-out;
+}
+
+.tournament-result h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: none;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.tournament-result p {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+
+/* Small winner animation */
+
+@keyframes winnerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Keep knockout team rows like Group Stage rows ── */
+
+.team-slot {
+  background: #f1f0fa;
+  border: 1px solid #e4e2f0;
+  color: #1a1730;
+}
+
+.team-slot:hover {
+  background: #eeedfb;
+  border-color: #cdc9e8;
+}
+
+.team-slot.winner {
+  background: #e8e7ff;
+  border: 2px solid #818cf8;
+  color: #1a1730;
+}
+
+.team-slot.eliminated {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+.team-item {
+  background: #d9d8e5;
+  border-color: #c8c7d5;
+  color: #25233a;
+}
+
+.team-item:hover {
+  background: #d1d0df;
+  border-color: #b9b8c8;
+}
+
+.team-slot {
+  background: #d9d8e5;
+  border-color: #c8c7d5;
+  color: #25233a;
+}
+
+.team-slot:hover {
+  background: #d1d0df;
+  border-color: #b9b8c8;
+}

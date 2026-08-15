@@ -1,0 +1,18 @@
+export const roundOf32Template = [
+  { id: "M73", home: "A2", away: "B2" },
+  { id: "M74", home: "E1", away: "BEST_ABCDF" },
+  { id: "M75", home: "F1", away: "C2" },
+  { id: "M76", home: "C1", away: "F2" },
+  { id: "M77", home: "I1", away: "BEST_CDFGH" },
+  { id: "M78", home: "E2", away: "I2" },
+  { id: "M79", home: "A1", away: "BEST_CEFHI" },
+  { id: "M80", home: "L1", away: "BEST_EHIJK" },
+  { id: "M81", home: "D1", away: "BEST_BEFIJ" },
+  { id: "M82", home: "G1", away: "BEST_AEHIJ" },
+  { id: "M83", home: "K2", away: "L2" },
+  { id: "M84", home: "H1", away: "J2" },
+  { id: "M85", home: "B1", away: "BEST_EFGIJ" },
+  { id: "M86", home: "J1", away: "H2" },
+  { id: "M87", home: "K1", away: "BEST_DEIJL" },
+  { id: "M88", home: "D2", away: "G2" },
+];
